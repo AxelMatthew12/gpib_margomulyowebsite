@@ -1,76 +1,84 @@
 import PropTypes from "prop-types";
-import { Typography, IconButton } from "@material-tailwind/react";
+import { Typography } from "@material-tailwind/react";
 
 const year = new Date().getFullYear();
 
-export function Footer({ title, description, socials, menus, copyright }) {
+export default function Footer() {
   return (
-    <footer className="relative px-4 pt-8 pb-6">
+    <footer className="relative bg-white px-4 pt-20 pb-10">
       <div className="container mx-auto">
-        <div className="flex flex-wrap pt-6 text-center lg:text-left">
-          <div className="w-full px-4 lg:w-6/12">
-            <Typography variant="h4" className="mb-4" color="blue-gray">
-              {title}
-            </Typography>
-            <Typography className="font-normal text-blue-gray-500 lg:w-2/5">
-              {description}
-            </Typography>
-            <div className="mx-auto mt-6 mb-8 flex justify-center gap-2 md:mb-0 lg:justify-start">
-              {socials.map(({ color, name, path }) => (
-                <a
-                  key={name}
-                  href={path}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <IconButton color="white" className="rounded-full shadow-none bg-transparent">
-                    <Typography color={color}>
-                      <i className={`fa-brands fa-${name}`} />
-                    </Typography>
-                  </IconButton>
-                </a>
-              ))}
+        {/* MAIN CONTENT */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          
+          {/* LEFT – LOGO + BIG MESSAGE */}
+          <div className="lg:col-span-7">
+            <div className="flex items-start gap-6">
+              {/* LOGO */}
+              <img
+                src="/img/LogoGPIB.png"
+                alt="Logo GPIB"
+                className="h-20 w-20 object-contain"
+              />
+
+              {/* TEXT */}
+              <Typography
+                variant="h2"
+                className="font-light leading-tight text-blue-gray-900"
+              >
+                GPIB
+                <br />
+                Margo Mulyo Batu
+              </Typography>
             </div>
           </div>
-          <div className="mx-auto mt-12 grid w-max grid-cols-2 gap-24 lg:mt-0">
-            {menus.map(({ name, items }) => (
-              <div key={name}>
-                <Typography
-                  variant="small"
-                  color="blue-gray"
-                  className="mb-2 block font-medium uppercase"
-                >
-                  {name}
-                </Typography>
-                <ul className="mt-3">
-                  {items.map((item) => (
-                    <li key={item.name}>
-                      <Typography
-                        as="a"
-                        href={item.path}
-                        target="_blank"
-                        rel="noreferrer"
-                        variant="small"
-                        className="mb-2 block font-normal text-blue-gray-500 hover:text-blue-gray-700"
-                      >
-                        {item.name}
-                      </Typography>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-        <hr className="my-6 border-gray-300" />
-        <div className="flex flex-wrap items-center justify-center md:justify-between">
-          <div className="mx-auto w-full px-4 text-center">
+
+          {/* RIGHT – ADDRESS */}
+          <div className="lg:col-span-5 lg:pt-6">
             <Typography
               variant="small"
-              className="font-normal text-blue-gray-500"
+              className="mb-4 font-semibold uppercase tracking-wider text-blue-gray-900"
             >
-              {copyright}
+              Alamat
             </Typography>
+
+            <Typography className="space-y-1 text-blue-gray-600">
+              <p>Jl. Trunojoyo No.2, Songgokerto, </p>
+              <p>Kec. Batu, Kota Batu,</p>
+              <p> Jawa Timur 65312</p>
+            </Typography>
+          </div>
+        </div>
+
+        {/* DIVIDER */}
+        <hr className="my-14 border-blue-gray-100" />
+
+        {/* BOTTOM */}
+        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+          <Typography
+            variant="small"
+            className="text-center text-blue-gray-500 md:text-left"
+          >
+            © {year}. Website built with{" "}
+            <span className="font-medium text-blue-gray-700">Creative-Team</span>.
+          </Typography>
+
+          <div className="flex items-center gap-6 text-blue-gray-500">
+            <a
+              href="https://www.youtube.com/@GPIBMARGOMULYOBATU"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-red-500"
+            >
+              YouTube
+            </a>
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-pink-500"
+            >
+              Instagram
+            </a>
           </div>
         </div>
       </div>
@@ -78,93 +86,4 @@ export function Footer({ title, description, socials, menus, copyright }) {
   );
 }
 
-Footer.defaultProps = {
-  title: "Material Tailwind",
-  description:
-    "Easy to use React components for Tailwind CSS and Material Design.",
-  socials: [
-    {
-      color: "gray",
-      name: "twitter",
-      path: "https://www.twitter.com/creativetim",
-    },
-    {
-      color: "gray",
-      name: "youtube",
-      path: "https://www.youtube.com/channel/UCVyTG4sCw-rOvB9oHkzZD1w",
-    },
-    {
-      color: "gray",
-      name: "instagram",
-      path: "https://www.instagram.com/creativetimofficial/",
-    },
-    {
-      color: "black",
-      name: "github",
-      path: "https://github.com/creativetimofficial/material-tailwind",
-    },
-  ],
-  menus: [
-    {
-      name: "useful links",
-      items: [
-        { name: "About Us", path: "https://www.creative-tim.com/presentation" },
-        { name: "Blog", path: "https://www.creative-tim.com/blog" },
-        {
-          name: "Github",
-          path: "https://www.github.com/creativetimofficial/material-tailwind?ref=mtk",
-        },
-        {
-          name: "Free Products",
-          path: "https://www.creative-tim.com/templates/free?ref=mtk",
-        },
-      ],
-    },
-    {
-      name: "other resources",
-      items: [
-        {
-          name: "MIT License",
-          path: "https://github.com/creativetimofficial/material-tailwind/blob/main/LICENSE.md?ref=mtk",
-        },
-        {
-          name: "Contribute",
-          path: "https://github.com/creativetimofficial/material-tailwind/blob/main/CONTRIBUTING.md?ref=mtk",
-        },
-        {
-          name: "Change Log",
-          path: "https://github.com/creativetimofficial/material-tailwind/blob/main/CHANGELOG.md?ref=mtk",
-        },
-        {
-          name: "Contact Us",
-          path: "https://creative-tim.com/contact-us?ref=mtk",
-        },
-      ],
-    },
-  ],
-  copyright: (
-    <>
-      Copyright © {year} Material Tailwind by{" "}
-      <a
-        href="https://www.creative-tim.com?ref=mtk"
-        target="_blank"
-        className="text-blue-gray-500 transition-colors hover:text-blue-500"
-      >
-        Creative Tim
-      </a>
-      .
-    </>
-  ),
-};
-
-Footer.propTypes = {
-  title: PropTypes.string,
-  description: PropTypes.string,
-  socials: PropTypes.arrayOf(PropTypes.object),
-  menus: PropTypes.arrayOf(PropTypes.object),
-  copyright: PropTypes.node,
-};
-
-Footer.displayName = "/src/widgets/layout/footer.jsx";
-
-export default Footer;
+Footer.propTypes = {};

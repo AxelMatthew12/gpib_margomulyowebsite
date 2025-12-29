@@ -7,7 +7,6 @@ import JadwalIbadahSection from "@/sections/home/JadwalIbadahSection";
 import PelkatSection from "@/sections/home/PelkatSection";
 import ContactSection from "@/sections/home/ContactSection";
 import ImageCurchSection from "@/sections/home/ImageCurchSection";
-import ImageBuildingCurch from "@/sections/home/ImageBuildingCurch";
 
 export function Home() {
   return (
